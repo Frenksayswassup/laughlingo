@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="<%= language.code %>">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaughLingo — <%= language.flag %> Joke</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-circles">
+    <span></span><span></span><span></span>
+  </div>
+
+  <main class="container">
+    <a href="/" class="back-link">← Try another language</a>
+
+    <header class="joke-header">
+      <span class="big-flag"><%= language.flag %></span>
+      <h1 class="title">Here's your <span class="accent"><%= language.label %></span> joke</h1>
+      <span class="category-badge"><%= category %></span>
+    </header>
+
+    <div class="joke-card">
+      <% if (jokeText) { %>
+        <!-- Single-line joke -->
+        <p class="joke-text"><%= jokeText %></p>
+
+      <% } else { %>
+        <!-- Two-part joke: setup + punchline reveal -->
+        <p class="joke-setup"><%= jokeSetup %></p>
+        <details class="punchline-reveal">
+          <summary>🥁 Reveal the punchline</summary>
+          <p class="joke-delivery"><%= jokeDelivery %></p>
+        </details>
+      <% } %>
+    </div>
+
+    <!-- Form to get another joke in the same or different language -->
+    <div class="actions">
+      <form action="/joke" method="POST">
+        <input type="hidden" name="language" value="<%= language.code %>" />
+        <button type="submit" class="btn-main">Another <%= language.flag %> joke!</button>
+      </form>
+
+      <a href="/" class="btn-secondary">Switch language</a>
+    </div>
+  </main>
+</body>
+</html>

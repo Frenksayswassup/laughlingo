@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= ui.title %></title>
+  <link rel="stylesheet" href="/styles/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">🎭</div>
+      <h1><%= ui.title %></h1>
+      <!-- Shows which language was auto-detected or manually selected -->
+      <p class="subtitle">
+        <%= languages[lang].flag %> &nbsp; Speaking: <strong><%= languages[lang].name %></strong>
+      </p>
+    </header>
+
+    <!-- Language Picker: clicking a flag/name re-loads the page with that language -->
+    <nav class="lang-picker">
+      <% Object.entries(languages).forEach(([code, info]) => { %>
+        <a
+          href="/?lang=<%= code %>"
+          class="lang-btn <%= lang === code ? 'active' : '' %>"
+          title="<%= info.name %>"
+        >
+          <%= info.flag %> <%= info.name %>
+        </a>
+      <% }) %>
+    </nav>
+
+    <!-- Joke Card -->
+    <main>
+      <% if (error) { %>
+        <!-- Error state — shown when JokeAPI fails or has no jokes for this language -->
+        <div class="joke-card error-card">
+          <span class="error-icon">😕</span>
+          <p><%= error %></p>
+        </div>
+
+      <% } else if (joke.type === "single") { %>
+        <!-- Single-line joke (entire joke in one sentence) -->
+        <div class="joke-card single-card">
+          <p class="joke-text"><%= joke.text %></p>
+        </div>
+
+      <% } else { %>
+        <!-- Two-part joke: setup question + punchline delivery -->
+        <div class="joke-card twopart-card">
+          <div class="setup-block">
+            <span class="label"><%= ui.setup %></span>
+            <p class="joke-text"><%= joke.setup %></p>
+          </div>
+          <div class="divider">🥁 … 🥁</div>
+          <div class="delivery-block">
+            <span class="label"><%= ui.delivery %></span>
+            <p class="joke-text punchline"><%= joke.delivery %></p>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- Button reloads the page to fetch a new joke in the same language -->
+      <a href="/?lang=<%= lang %>" class="btn-next">
+        <%= ui.btn %>
+      </a>
+    </main>
+
+    <footer>
+      <p>Powered by <a href="https://jokeapi.dev" target="_blank">JokeAPI</a> 🎪</p>
+    </footer>
+
+  </div>
+</body>
+</html>
